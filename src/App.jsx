@@ -24,16 +24,15 @@ export default function App() {
   const [area, setAreaState] = useState(-1)
   const [menu, setMenu] = useState(false)
   const [cookies, setCookies] = useState(() => !localStorage.getItem('cookiesAccepted'))
+  // la intro se muestra siempre al entrar o recargar
   const [gate, setGate] = useState(() => {
-    const show = !sessionStorage.getItem('ccv-intro')
-    ui.intro = show ? 1 : 0
-    return show
+    ui.intro = 1
+    return true
   })
   const lenisRef = useRef(null)
 
   // al iniciar: la cámara vuela hacia la ciudad mientras termina el salto de luz
   const startIntro = useCallback(() => {
-    sessionStorage.setItem('ccv-intro', '1')
     window.scrollTo(0, 0)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     const delay = reduced ? 0 : 1150
@@ -67,10 +66,8 @@ export default function App() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     const lenis = reduced ? null : new Lenis({ lerp: 0.09, smoothWheel: true })
     lenisRef.current = lenis
-    if (!sessionStorage.getItem('ccv-intro')) {
-      lenis?.stop()
-      document.documentElement.style.overflow = 'hidden'
-    }
+    lenis?.stop()
+    document.documentElement.style.overflow = 'hidden'
 
     // medimos las secciones solo cuando cambia el tamaño (no en cada cuadro)
     let tops = [], ends = [], maxScroll = 1
