@@ -50,6 +50,9 @@ export default function App() {
     setGate(false)
     lenisRef.current?.start()
     document.documentElement.style.overflow = ''
+    // si llegaron con un link a una sección (ej. /#servicios desde la tarjeta), bajamos ahí
+    const el = location.hash && document.querySelector(location.hash)
+    if (el) lenisRef.current ? lenisRef.current.scrollTo(el, { duration: 1.6 }) : el.scrollIntoView()
   }, [])
 
   const setArea = useCallback((i) => {
