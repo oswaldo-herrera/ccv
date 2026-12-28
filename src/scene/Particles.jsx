@@ -43,7 +43,7 @@ const vert = /* glsl */ `
     float size = mix(1.6, 2.4, fract(seed * 13.7));
     gl_PointSize = size * uPixel * (24.0 / -mv.z);
     vRing = mix(4.0, ring, k);
-    vAlpha = mix(0.45, 0.95, k);
+    vAlpha = mix(0.28, 0.9, k);
   }
 `
 const frag = /* glsl */ `

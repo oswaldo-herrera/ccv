@@ -34,9 +34,9 @@ export function detectTier() {
 }
 
 export const TIERS = {
-  high: { particles: 60000, buildings: 1400, trails: 18, dpr: [1, 2], msaa: 4, godrays: true, blur: true, volumetric: true },
+  high: { particles: 22000, buildings: 1400, trails: 18, dpr: [1, 2], msaa: 4, godrays: true, blur: true, volumetric: true },
   // mid: solo bloom (sin rayos ni motion blur), materiales completos
-  mid: { particles: 18000, buildings: 650, trails: 10, dpr: [1, 1.75], msaa: 0, godrays: false, blur: false, volumetric: false },
+  mid: { particles: 9000, buildings: 650, trails: 10, dpr: [1, 1.75], msaa: 0, godrays: false, blur: false, volumetric: false },
   // low: sin posprocesado, materiales simples, 30 fps y menos resolución
-  low: { particles: 6000, buildings: 300, trails: 5, dpr: [1, 1.5], godrays: false, blur: false, volumetric: false, lite: true, fps: 30 },
+  low: { particles: 3500, buildings: 300, trails: 5, dpr: [1, 1.5], godrays: false, blur: false, volumetric: false, lite: true, fps: 30 },
 }
